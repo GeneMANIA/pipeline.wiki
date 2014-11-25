@@ -1,0 +1,169 @@
+## Data Layout
+
+
+The data/ folder collects all gene and interaction data input files, its top level organization is:
+
+~~~
+data/
+├── attributes
+├── functions
+├── identifiers
+├── networks
+└── organism.cfg
+~~~
+
+
+### data/organism.cfg
+
+Organism description configuration file.
+
+Example:
+
+~~~
+name = Saccharomyces cerevisiae
+short_name = S. cerevisiae
+common_name = baker's yeast
+gm_organism_id = 6
+ncbi_taxonomy_id = 4932
+default_genes = MRE11, RAD54, RAD52, RAD10, XRS2, CDC27, APC4, APC2, APC5, APC11
+~~~
+
+The gm_organism_id is an internal numeric identifier, and will be automatically assigned if not given.
+
+### data/identifiers/
+
+Text files containing gene identifiers and their descriptions, organized into subfolders.
+
+~~~
+data/identifiers/
+└── descriptions
+└── mixed_table
+└── symbols
+~~~
+
+#### data/identifiers/symbols/{filename}.txt
+
+Gene identifiers in id/symbol/source triplets, one per line. Multiple files may be provided the symbols will be aggregated.
+
+There can be multiple records for each 'id', the 'id' is used to group them together and can be any string - it will not be used to externally identify the genes. 'symbol' and 'source' are text strings such as 'HRA1' and 'Gene Name' respectively.
+
+No header, tab-delimited records. 
+
+#### data/identifiers/descriptions/{filename}.txt
+
+Gene descriptions in id/description pairs, one per line.
+
+No header, tab-delimited records.
+
+#### data/identifiers/mixed_table/{filename}.txt
+
+For compatability with identifier files from a previous system (don't use it if you can help it). This file contains multiple identifier sources, multiple identifiers per source, gene descriptions, and gene biotype information organized into one row per gene.
+
+Tabular tab-delimited, with header row. Some fields contain multipe fields with them, delimited by semi-colons.
+
+
+Example:
+
+~~~
+GMID    Ensembl Gene ID Protein Coding  Gene Name       Ensembl Transcript ID   Ensembl Protein ID      Uniprot ID      Entrez Gene ID  RefSeq mRNA ID  RefSeq Protein ID       Synonyms        Definition
+1334136 15S_rRNA        rRNA    15S_RRNA        15S_rRNA                N/A     N/A     N/A     N/A     15S_RRNA_2;14s rRNA     Ribosomal RNA of the small mitochondrial ribosomal subunit; MSU1 allele suppresses ochre stop mutations in mitochondrial protein-coding genes [Source:SGD;Acc:S000007287]
+1334137 21S_rRNA        rRNA    21S_RRNA        21S_rRNA                N/A     N/A     N/A     N/A     21S_rRNA_4;21S_rRNA_3   Mitochondrial 21S rRNA; intron encodes the I-SceI DNA endonuclease [Source:SGD;Acc:S000007288]
+1334138 HRA1    ncRNA   HRA1    HRA1            N/A     N/A     N/A     N/A     N/A     Non-protein-coding RNA, substrate of RNase P, possibly involved in rRNA processing, specifically maturation of 20S precursor into the mature 18S rRNA [Source:SGD;Acc:S000119380]
+~~~
+
+### data/networks/
+
+Interaction networks are specified by data files and optional configuration files, organized by the type of processing required to convert the data into networks.
+
+~~~
+data/networks/
+├── direct
+│   ├── {collection2}
+│   └── {collection3}
+├── profile
+│   └── {collection3}
+└── sharedneighbour
+    └── {collection4}
+~~~
+
+_Collections_ are subfolders organizing networks for ease of managment, e.g. data source, and can be any value given by the user. Note this is different from the Network Group displayed for a network in the application, collection names are for internal organization and not displayed for the user. 
+
+
+#### data/networks/direct/{collection}/{filename}.txt
+
+Direct networks are given in text files where each record contains a gene-symbol/gene-symbol/interaction-weight triplet.
+
+~~~
+EAF1    YPI1    1
+EAF1    BNI4    1
+EAF1    GIP2    1
+~~~
+
+#### data/networks/direct/{collection}/{filename}.cfg
+
+Each network can have a configuration file specifying the network name, group, and providing reference and other metadata. The file should have the exact same name as the corresponding network data file, but ending in '.cfg' instead of '.txt'.
+
+Example:
+
+~~~
+group = gi
+default_selected = 1
+name = ""
+description = ""
+pubmed_id = 21984913
+source = BIOGRID
+source_id = ""
+~~~
+
+Network names and descriptions are optional and will be automatically generated from publication record retrieved from pubmed when available.
+
+
+#### data/networks/profile/{collection}/{filename}.txt
+
+Networks are computed from profile data where each record contains a gene identifier followed by a series of numeric level measurements.
+
+Network metadata is specified in a corresponding .cfg file as for direct networks.
+
+#### data/networks/sharedneighbour/{collection}/{filename}.txt
+
+Networks are computed from sparse binary profiles where each record contains a gene identifier followed by the name (or id) of a binary feature it possesses.
+
+Network metadata is specified in a corresponding .cfg file as for direct networks.
+
+### data/functions/
+
+Functional annotations for network combination and enrichment analysis.
+
+### data/attributes/
+
+Gene attributes are collections of binary features treated as networks by representing each feature as a clique connecting all the genes that possess that attribute.
+
+~~~
+data/attributes/
+├── attrib-gene-list
+│   └── {collection1}
+└── gene-attrib-list
+    ├── {collection2}
+    └── {collection3} 
+~~~ 
+
+#### data/attributes/attrib-gene-list/{collection}/{filename}.txt
+
+Attributes are specified by a text file containing an attribute name followed by a list of genes that possess the attribute.
+
+Network metadata is specified in a corresponding .cfg file as for direct networks.
+
+#### data/attributes/attrib-gene-list/{collection}/{filename}.desc
+
+A text file containing a descriptive string for each attribute, to include in user display. 
+
+#### data/attributes/gene-attrib-list/{collection}/{filename}.txt
+
+Attributes are specified by a text file containing a gene symbol followed by a list of attributes the gene possessees.
+
+Network metadata is specified in a corresponding .cfg file as for direct networks.
+
+A descriptive file is specified in a corresponding .desc file as for attrib-gene-list.
+
+[TODO:isn't there .gmt format support also?]
+   
