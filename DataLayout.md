@@ -49,11 +49,39 @@ There can be multiple records for each 'id', the 'id' is used to group them toge
 
 No header, tab-delimited records. 
 
+Example:
+~~~
+1334149 Q0060   Ensembl Gene ID
+1334149 854595  Entrez Gene ID
+1334149 AI3     Gene Name
+1334149 NP_009308       RefSeq Protein ID
+1334149 NM_001184355    RefSeq mRNA ID
+1334149 I-SceIII        Synonym
+1334149 P03877  Uniprot ID
+1334149 SCE3_YEAST      Uniprot ID
+1334150 Q0065   Ensembl Gene ID
+1334150 854596  Entrez Gene ID
+1334150 AI4     Gene Name
+1334150 NP_009307       RefSeq Protein ID
+1334150 NM_001184356    RefSeq mRNA ID
+1334150 I-SceII Synonym
+1334150 P03878  Uniprot ID
+1334150 SCE2_YEAST      Uniprot ID
+~~~
+
+
 #### data/identifiers/descriptions/{filename}.txt
 
 Gene descriptions in id/description pairs, one per line.
 
 No header, tab-delimited records.
+
+Example:
+
+~~~
+1334149 Endonuclease I-SceIII, encoded by a mobile group I intron within the mitochondrial COX1 gene [Source:SGD;Acc:S000007263]
+1334150 Endonuclease I-SceII, encoded by a mobile group I intron within the mitochondrial COX1 gene; intron is normally spliced by the BI4p maturase
+~~~
 
 #### data/identifiers/mixed_table/{filename}.txt
 
@@ -122,17 +150,41 @@ Network names and descriptions are optional and will be automatically generated 
 
 Networks are computed from profile data where each record contains a gene identifier followed by a series of numeric level measurements.
 
+
+Example:
+
+~~~
+YAL001C 0.629   0.209   0.141   1.001   1.492   0.102
+YAL002W 0.011   0.06    0.301   0.243   -0.046  0.14
+YAL003W -0.522  -0.117  0.721   0.595   -0.402  0.315
+YAL004W -0.4079 0.063   0.267   0.269   -0.627  0.276
+YAL005C -0.195  0.009   1.304   2.426   -0.642  0.328
+YAL007C -0.633  -0.222  -0.28   0.091   -0.447  0.267
+YAL008W -0.303  -0.115  0.214   1.912   -0.598  0.223
+YAL009W -0.012  0.096   -0.108  0.106   0.43    0.08
+YAL010C 0.159   0.098   0.536   0.212   0.076   0.169
+YAL011W 0.263   0.498   0.482   0.215   -0.045  0.32
+~~~
+
 Network metadata is specified in a corresponding .cfg file as for direct networks.
 
 #### data/networks/sharedneighbour/{collection}/{filename}.txt
 
 Networks are computed from sparse binary profiles where each record contains a gene identifier followed by the name (or id) of a binary feature it possesses.
 
+~~~
+YBR218C IPR000089       IPR005479       IPR003379       IPR005481       IPR005482       IPR000891
+YBR221C IPR005476       IPR005475
+~~~
+
+
 Network metadata is specified in a corresponding .cfg file as for direct networks.
 
 ### data/functions/
 
 Functional annotations for network combination and enrichment analysis.
+
+[TODO: this takes a legacy file format - review & update]
 
 ### data/attributes/
 
@@ -151,15 +203,34 @@ data/attributes/
 
 Attributes are specified by a text file containing an attribute name followed by a list of genes that possess the attribute.
 
+~~~
+DB03307      CDK2
+DB02059     GAPDH   SIRT3   SIRT5   EEF2
+~~~
+
 Network metadata is specified in a corresponding .cfg file as for direct networks.
 
 #### data/attributes/attrib-gene-list/{collection}/{filename}.desc
 
 A text file containing a descriptive string for each attribute, to include in user display. 
 
+~~~
+DB03307 4-[(6-Amino-4-Pyrimidinyl)Amino]Benzenesulfonamide
+DB02059 Adenosine-5-Diphosphoribose
+~~~
+
 #### data/attributes/gene-attrib-list/{collection}/{filename}.txt
 
 Attributes are specified by a text file containing a gene symbol followed by a list of attributes the gene possessees.
+
+~~~
+ENSDARG00000000086      SSF48065      SSF49562      SSF50044      SSF50729
+ENSDARG00000000102      SSF48726
+ENSDARG00000000102      SSF56112
+ENSDARG00000000102      SSF57440
+~~~
+
+Multiple records for the same gene is allowed, so the attribute list can be flattened to into a column. 
 
 Network metadata is specified in a corresponding .cfg file as for direct networks.
 
