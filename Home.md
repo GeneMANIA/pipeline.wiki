@@ -1,5 +1,5 @@
 
-## Layout
+## Organization
 
  * Code: Data processing scripts are under _builder/_, java libraries under _lib/_, and pipeline workflow rules under _snakefiles/_. 
 
