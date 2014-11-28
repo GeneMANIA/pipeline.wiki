@@ -208,6 +208,8 @@ DB03307      CDK2
 DB02059     GAPDH   SIRT3   SIRT5   EEF2
 ~~~
 
+Multiple records for the same gene is allowed, so the attribute list can be flattened to into a column. 
+
 Network metadata is specified in a corresponding .cfg file as for direct networks.
 
 #### data/attributes/attrib-gene-list/{collection}/{filename}.desc
