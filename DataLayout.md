@@ -28,7 +28,7 @@ ncbi_taxonomy_id = 4932
 default_genes = MRE11, RAD54, RAD52, RAD10, XRS2, CDC27, APC4, APC2, APC5, APC11
 ~~~
 
-The gm_organism_id is an internal numeric identifier, and will be automatically assigned if not given.
+This is specified to maintain continuity of this identifier between builds. The gm_organism_id is an internal numeric identifier, and will be automatically assigned if not given.
 
 ### data/identifiers/
 
