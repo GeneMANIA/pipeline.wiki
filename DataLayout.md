@@ -9,7 +9,9 @@ data/
 ├── functions
 ├── identifiers
 ├── networks
-└── organism.cfg
+├── organism.cfg
+└── metadata_fixes.txt
+
 ~~~
 
 
@@ -29,6 +31,22 @@ default_genes = MRE11, RAD54, RAD52, RAD10, XRS2, CDC27, APC4, APC2, APC5, APC11
 ~~~
 
 This is specified to maintain continuity of this identifier between builds. The gm_organism_id is an internal numeric identifier, and will be automatically assigned if not given.
+
+### data/metadata_fixes.txt
+
+Optional input file to specify and record changes to network metadata. Should not normally be needed as metadata edits can be made directly to the individual network .cfg files. However, the use case is:
+
+ * perform bulk import of many networks with similar parameters (100 networks from GEO), all as co-expression
+ * want to reclassify a particular network as co-localization, can specify this in metadata_fixes.txt if import script doesn't lend itself to customization
+ * in future we overwrite these files on a subsequent import, but don't lose track of the reclassification since its contained in a separate file
+ 
+ The file itself is three columns, tab delimited no header. The first column is the path relative to the data folder to the network .cfg file to be changed. The second and third columns are a variable name and variable value to be changed.
+ 
+Example:
+ 
+~~~
+networks/direct/geo/GSE123.cfg	group	coloc
+~~~
 
 ### data/identifiers/
 
