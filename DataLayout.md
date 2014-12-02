@@ -36,13 +36,13 @@ This is specified to maintain continuity of this identifier between builds. The 
 
 Optional input file to specify and record changes to network metadata. Should not normally be needed as metadata edits can be made directly to the individual network .cfg files. However, the use case is:
 
- * perform bulk import of many networks with similar parameters (100 networks from GEO), all as co-expression
- * want to reclassify a particular network as co-localization, can specify this in metadata_fixes.txt if import script doesn't lend itself to customization
- * in future we overwrite these files on a subsequent import, but don't lose track of the reclassification since its contained in a separate file
+ * Performing bulk import of many networks with similar parameters, e.g. 100 networks from GEO all as co-expression.
+ * Want to reclassify a particular network as co-localization, and the import script doesn't lend itself to such customization. We can specify this in metadata_fixes.txt.
+ * In future we expect to overwrite these files on a subsequent import, but won't lose track of the reclassification since its contained in a separate file.
  
- The file itself is three columns, tab delimited no header. The first column is the path relative to the data folder to the network .cfg file to be changed. The second and third columns are a variable name and variable value to be changed.
+The file itself is three columns, tab delimited no header. The first column is the path relative to the data folder to the network .cfg file to be changed. The second and third columns are a variable name and variable value to be changed.
  
-Example:
+Example: change the group of a network to co-localization
  
 ~~~
 networks/direct/geo/GSE123.cfg	group	coloc
