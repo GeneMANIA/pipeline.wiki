@@ -3,7 +3,7 @@
 
  * Code: Data processing scripts are under _builder/_, java libraries under _lib/_, and pipeline workflow rules under _snakefiles/_. 
 
- * Data: An empty input data folder hierarchy is organized under _data/_. Text files containing genes and interactions can be dropped by the user into the appropriate folder for processing, described in detail elswhere [**TODO: link**]. The contents of this folder is not changed by the workflow rules, and is suitable for backup and/or versioning of input data.  
+ * Data: An empty input data folder hierarchy is organized under _data/_. Text files containing genes and interactions can be dropped by the user into the appropriate folder for processing, as described in [[DataLayout]]. The contents of this folder is not changed by the workflow rules, and is suitable for backup and/or versioning of input data.  
 
  * Configuration: the _config/_ folder contains general data and configuration files required for the build. Organism level configuration is stored in _data/organism.cfg_, and arguments controlling the parameters of the various programs comprising the pipeline are in the workflow files 
 
