@@ -30,7 +30,7 @@ ncbi_taxonomy_id = 4932
 default_genes = MRE11, RAD54, RAD52, RAD10, XRS2, CDC27, APC4, APC2, APC5, APC11
 ~~~
 
-This is specified to maintain continuity of this identifier between builds. The gm_organism_id is an internal numeric identifier, and will be automatically assigned if not given.
+The field _gm_organism_id_ is an internal numeric identifier, and will be automatically assigned if not given. Specification of this field is allowed to maintain continuity of this identifier between builds.
 
 ### data/metadata_fixes.txt
 
@@ -200,9 +200,24 @@ Network metadata is specified in a corresponding .cfg file as for direct network
 
 ### data/functions/
 
-Functional annotations for network combination and enrichment analysis.
+Functional annotations for network combination and enrichment analysis. These are currently specified in a single tabular text file in a legacy format. Simpler formats will be supported in the future ([issue #2](https://github.com/GeneMANIA/pipeline/issues/2)).
 
-[TODO: this takes a legacy file format - review & update]
+
+The file contains 11 columns of tab delimited data, preceeded with a pair of comment rows starting with '#'.  
+
+~~~
+# go db: 2014-03-08 assocdb None
+# genus 'Saccharomyces' species 'cerevisiae' taxonomy id 4932
+organellar small ribosomal subunit      cellular_component      GO:0000314      mitochondrial small ribosomal subunit   cellular_component      GO:0005763
+      15S_RRNA        SGD     S000007287      ISS     1
+mitochondrial ribosome  cellular_component      GO:0005761      mitochondrial small ribosomal subunit   cellular_component      GO:0005763      15S_RRNA
+        SGD     S000007287      ISS     1
+mitochondrial part      cellular_component      GO:0044429      mitochondrial small ribosomal subunit   cellular_component      GO:0005763      15S_RRNA
+        SGD     S000007287      ISS     1
+
+~~~
+
+The relevant columns are 1, 2, 3, and 7 containing the category name, GO branch, category id, and gene name. Transitive annotations in addition to direct must be provided, and any other desired filtering such as evidence code should already have been applied in preparing this file. Downstream filtering performed on this file will be for gene symbol and category size. Redundant annotations are allowed and will be removed. 
 
 ### data/attributes/
 
