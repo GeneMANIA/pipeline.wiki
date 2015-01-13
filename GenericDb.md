@@ -138,7 +138,8 @@ Desriptive metadata for each network
  * other: extra generic network labelling text, e.g. 'Small-scale studies','Affinity Capture', is this used?
  * title: name of paper
  * url: reference linkout, typically pubmed
- * sourceUrl: linkout to data source, e.g. http://thebiogrid.org/
+ * sourceUrl: linkout to data source, e.g. http://thebiogrid.org/, can include a string interpolation location with '%s', if present then soure_id will be inserted at
+that location of the url
  
 #### NETWORK_TAG_ASSOC.txt
 
