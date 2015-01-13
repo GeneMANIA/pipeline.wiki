@@ -128,7 +128,7 @@ Desriptive metadata for each network
  * publicationName
  * yearPublished
  * processingDescription: e.g. Pearson Correlation
- * networkType: network group, probably not used since redundant
+ * networkType: redundant but must contain the network group name like 'Co-expression'
  * alias: not used
  * interactionCount: number of interactions in the network
  * dynamicRange: not used
